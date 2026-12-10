@@ -1,0 +1,165 @@
+@import "tailwindcss";
+/* Applies styles only when the viewport is 768px wide or larger */
+@media (min-width: 768px) {
+  .container {
+    display: flex;
+    gap: 20px;
+  }
+}
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #222;
+  padding: 1rem 2rem;
+  color: #fff;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #00bcd4;
+}
+
+/* Hide hamburger button on desktop */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle .bar {
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  transition: 0.3s;
+}
+
+/* Mobile Responsive Breakpoint */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex; /* Show hamburger icon */
+  }
+
+  .nav-links {
+    display: none; /* Hide links by default */
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #222;
+    padding: 1rem 2rem;
+    gap: 1rem;
+  }
+
+  /* Class toggled by JavaScript */
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* Additional Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+}
+/* end Additional Styles */
+
+/* Card */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+/* end card */
+
+h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+table{
+  background-color: var(--table-bg);
+  border-collapse: collapse;
+  width: 100%;margin-left:100px;
+  margin-bottom: 20px;
+
+}
+ul{
+  list-style: none;
+  margin-left: 20px;
+  margin-right:20px;
+  padding: 0;
+   height: auto;
+}
+form{
+  border: 1px solid #ccc; padding: 2x; border-radius: 5px; width: 500px;
+   margin-bottom: 20px;
+   margin-left:100px;
+   line-height: 1.5;
+}
+input{border:1px solid #ccc; padding: 5px; border-radius: 5px; width: 100%; margin-bottom: 10px;}
+a{
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 10px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
